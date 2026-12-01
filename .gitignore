@@ -6,6 +6,10 @@
 !/index.html
 !/styles.css
 !/app.mjs
+!/portal-config.mjs
+!/tools.json
+!/analysis.html
+!/analysis.mjs
 !/lab-data.mjs
 !/assets/
 /assets/*

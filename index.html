@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore baseball science through synthetic pitch, contact, and running data. A fictional demo by Seamline Field Lab.">
@@ -40,12 +40,16 @@
       <div class="hero-content">
         <p class="eyebrow hero-kicker" data-copy="heroKicker">THE BASEBALL SCIENCE WORKSPACE</p>
         <h1 id="hero-title"><span data-copy="heroFirst">The game,</span> <em data-copy="heroSecond">measured.</em></h1>
-        <p class="hero-summary" data-copy="heroSummary">Explore the science behind every pitch, swing, and step with an interactive toolkit and synthetic baseball data.</p>
+        <p class="hero-summary" data-copy="heroSummary">Find the baseball analysis tools you need for every pitch, swing, and step. The example tools use synthetic data.</p>
         <a class="button button-bright" href="#toolkit" data-copy="explore">Explore the toolkit</a>
       </div>
       <p class="hero-caption" data-copy="heroCaption">FICTIONAL DEMO · SYNTHETIC DATA</p>
     </section>
 
+    <section class="announcement" id="announcement" aria-label="Announcement" data-label="announcement" hidden>
+      <p id="announcement-text"></p>
+      <button id="dismiss-announcement" class="icon-button" type="button" aria-label="Dismiss announcement" data-label="dismiss">×</button>
+    </section>
     <div class="workspace">
       <section id="toolkit" aria-labelledby="toolkit-title">
         <div class="section-heading">
@@ -59,12 +63,16 @@
           <label class="search">
             <span class="search-mark" aria-hidden="true"></span>
             <span class="visually-hidden" data-copy="searchLabel">Search tools</span>
-            <input id="search" type="search" placeholder="Find a tool…" maxlength="120" autocomplete="off">
+            <input id="search" type="search" placeholder="Find a tool…" maxlength="120" autocomplete="off" disabled>
           </label>
-          <button class="filter favorite-filter" id="favorites-filter" type="button" aria-pressed="false">
+          <button class="filter favorite-filter" id="favorites-filter" type="button" aria-pressed="false" disabled>
             <span class="favorite-glyph" aria-hidden="true">☆</span>
             <span data-copy="favorites">Favorites</span>
           </button>
+        </div>
+        <div class="config-status" id="config-status">
+          <p id="config-message" role="status" data-copy="loading">Loading tools…</p>
+          <button id="retry-config" class="button button-outline" type="button" hidden data-copy="retry">Retry</button>
         </div>
         <div class="categories" id="categories" role="group" aria-label="Tool categories" data-label="categoryLabel"></div>
         <div class="tool-grid" id="tool-grid"></div>
@@ -81,7 +89,7 @@
             <canvas id="movement-chart" role="img" aria-label="Scatterplot of synthetic pitch movement" data-label="chartLabel">Synthetic pitch movement plot</canvas>
           </div>
           <ul class="legend" id="movement-legend"></ul>
-          <button id="snapshot-button" class="button button-outline" type="button" data-copy="openMovement">Open movement explorer</button>
+          <div id="snapshot-action"></div>
         </section>
 
         <section class="recent-card" aria-labelledby="recent-title">
@@ -103,27 +111,5 @@
     <span data-copy="footerNote">Baseball science demo</span>
   </footer>
 
-  <dialog id="tool-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
-    <div class="dialog-header">
-      <div>
-        <p class="eyebrow" id="dialog-category"></p>
-        <h2 id="dialog-title"></h2>
-      </div>
-      <button id="close-dialog" class="icon-button" type="button" aria-label="Close" data-label="close" autofocus>×</button>
-    </div>
-    <p id="dialog-description"></p>
-    <label class="sample-select">
-      <span data-copy="dataset">Sample group</span>
-      <select id="dataset"></select>
-    </label>
-    <div id="dialog-summary" class="dialog-summary" aria-live="polite"></div>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Synthetic measurements" data-label="tableLabel">
-      <table>
-        <caption class="visually-hidden" data-copy="tableLabel">Synthetic measurements</caption>
-        <thead id="measurement-head"></thead>
-        <tbody id="measurement-body"></tbody>
-      </table>
-    </div>
-  </dialog>
 </body>
 </html>

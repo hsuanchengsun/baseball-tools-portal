@@ -1,0 +1,142 @@
+{
+  "announcement": {
+    "id": "sample-portal",
+    "enabled": false,
+    "type": "info",
+    "text": {
+      "zh-TW": "範例工具使用合成資料。",
+      "zh-CN": "示例工具使用合成数据。",
+      "en": "The example tools use synthetic data."
+    }
+  },
+  "categories": [
+    {
+      "id": "pitching",
+      "name": {
+        "zh-TW": "投球",
+        "zh-CN": "投球",
+        "en": "Pitching"
+      }
+    },
+    {
+      "id": "contact",
+      "name": {
+        "zh-TW": "擊球",
+        "zh-CN": "击球",
+        "en": "Batted ball"
+      }
+    },
+    {
+      "id": "running",
+      "name": {
+        "zh-TW": "跑壘",
+        "zh-CN": "跑垒",
+        "en": "Baserunning"
+      }
+    }
+  ],
+  "tools": [
+    {
+      "id": "movement",
+      "category": "pitching",
+      "icon": "◎",
+      "url": "./analysis.html?tool=movement",
+      "defaultFavorite": true,
+      "name": {
+        "zh-TW": "球路位移分析",
+        "zh-CN": "球路位移分析",
+        "en": "Pitch movement explorer"
+      },
+      "desc": {
+        "zh-TW": "依球種比較水平位移與誘導垂直位移。",
+        "zh-CN": "按球种比较水平位移与诱导垂直位移。",
+        "en": "Compare horizontal break and induced vertical break by pitch type."
+      }
+    },
+    {
+      "id": "release",
+      "category": "pitching",
+      "icon": "⌖",
+      "url": "./analysis.html?tool=release",
+      "defaultFavorite": false,
+      "name": {
+        "zh-TW": "出手點追蹤",
+        "zh-CN": "出手点追踪",
+        "en": "Release point tracker"
+      },
+      "desc": {
+        "zh-TW": "比較兩組模擬牛棚練投的出手高度與延伸距離。",
+        "zh-CN": "比较两组模拟牛棚练投的出手高度与延伸距离。",
+        "en": "Compare release height and extension across two simulated bullpen sets."
+      }
+    },
+    {
+      "id": "exit-speed",
+      "category": "contact",
+      "icon": "◈",
+      "url": "./analysis.html?tool=exit-speed",
+      "defaultFavorite": false,
+      "name": {
+        "zh-TW": "擊球初速實驗室",
+        "zh-CN": "击球初速实验室",
+        "en": "Exit velocity lab"
+      },
+      "desc": {
+        "zh-TW": "比較模擬打擊座與正面拋球練習的擊球初速及仰角。",
+        "zh-CN": "比较模拟打击座与正面抛球练习的击球初速和仰角。",
+        "en": "Compare the speed and launch angle of simulated tee and front-toss contact."
+      }
+    },
+    {
+      "id": "spray",
+      "category": "contact",
+      "icon": "◜",
+      "url": "./analysis.html?tool=spray",
+      "defaultFavorite": false,
+      "name": {
+        "zh-TW": "擊球方向分析",
+        "zh-CN": "击球方向分析",
+        "en": "Batted-ball direction"
+      },
+      "desc": {
+        "zh-TW": "以中外野為基準，比較各區的擊球方向與估計飛行距離。",
+        "zh-CN": "以中外野为基准，比较各区的击球方向与估算飞行距离。",
+        "en": "Compare direction relative to center field and estimated carry by field sector."
+      }
+    },
+    {
+      "id": "sprint",
+      "category": "running",
+      "icon": "◷",
+      "url": "./analysis.html?tool=sprint",
+      "defaultFavorite": false,
+      "name": {
+        "zh-TW": "衝刺分段分析",
+        "zh-CN": "冲刺分段分析",
+        "en": "Sprint split review"
+      },
+      "desc": {
+        "zh-TW": "比較模擬 60 英尺衝刺前後兩個 30 英尺區間的時間。",
+        "zh-CN": "比较模拟 60 英尺冲刺前后两个 30 英尺区间的时间。",
+        "en": "Compare the first and second 30-foot intervals of a simulated 60-foot sprint."
+      }
+    },
+    {
+      "id": "turn",
+      "category": "running",
+      "icon": "◇",
+      "url": "./analysis.html?tool=turn",
+      "defaultFavorite": false,
+      "name": {
+        "zh-TW": "繞壘路線比較",
+        "zh-CN": "绕垒路线比较",
+        "en": "Base turn comparison"
+      },
+      "desc": {
+        "zh-TW": "比較模擬繞壘區段的路線長度與經過時間。",
+        "zh-CN": "比较模拟绕垒区段的路线长度与用时。",
+        "en": "Compare route length and elapsed time over a simulated turning segment."
+      }
+    }
+  ]
+}

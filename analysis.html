@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analysis tool · Seamline Field Lab</title>
+  <link rel="icon" href="./assets/baseball.webp" type="image/webp">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./analysis.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="./index.html" aria-label="Seamline Field Lab">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-text"><strong>Seamline</strong><span>FIELD LAB</span></span>
+      </a>
+      <label class="language">
+        <span class="visually-hidden" data-copy="language">Language</span>
+        <select id="language">
+          <option value="en">English</option>
+          <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+          <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <main class="shell analysis-page">
+    <a class="tool-action" href="./index.html#toolkit" data-copy="backToPortal">Back to toolkit</a>
+    <noscript><p class="empty-state">Enable JavaScript to see the sample measurements.</p></noscript>
+    <p id="missing-tool" class="empty-state" data-copy="missingTool" hidden>This analysis tool could not be found.</p>
+    <section id="analysis-tool" aria-labelledby="analysis-title" hidden>
+      <p class="eyebrow" id="analysis-category"></p>
+      <h1 id="analysis-title"></h1>
+      <p id="analysis-description"></p>
+      <p class="analysis-disclosure" data-copy="heroCaption">FICTIONAL DEMO · SYNTHETIC DATA</p>
+      <label class="sample-select">
+        <span data-copy="dataset">Sample group</span>
+        <select id="dataset"></select>
+      </label>
+      <div id="analysis-summary" class="analysis-summary" aria-live="polite"></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Synthetic measurements" data-label="tableLabel">
+        <table>
+          <caption class="visually-hidden" data-copy="tableLabel">Synthetic measurements</caption>
+          <thead id="measurement-head"></thead>
+          <tbody id="measurement-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -14,9 +14,9 @@ export const copy = {
   heroFirst: words('The game,', '用數據', '用数据'),
   heroSecond: words('measured.', '看懂棒球。', '看懂棒球。'),
   heroSummary: words(
-    'Explore the science behind every pitch, swing, and step with an interactive toolkit and synthetic baseball data.',
-    '用互動工具與合成棒球資料，探索投球、揮棒與跑壘背後的科學。',
-    '用互动工具与合成棒球数据，探索投球、挥棒与跑垒背后的科学。'
+    'Find the baseball analysis tools you need for every pitch, swing, and step. The example tools use synthetic data.',
+    '在這裡找到投球、揮棒與跑壘的棒球分析工具。範例工具使用合成資料。',
+    '在这里找到投球、挥棒和跑垒的棒球分析工具。示例工具使用合成数据。'
   ),
   explore: words('Explore the toolkit', '探索工具箱', '探索工具箱'),
   heroCaption: words('FICTIONAL DEMO · SYNTHETIC DATA', '虛構示範 · 合成資料', '虚构演示 · 合成数据'),
@@ -27,11 +27,18 @@ export const copy = {
   favoriteAdd: words('Add to favorites', '加入收藏', '加入收藏'),
   favoriteRemove: words('Remove from favorites', '移除收藏', '移除收藏'),
   categoryLabel: words('Tool categories', '工具類別', '工具类别'),
+  announcement: words('Announcement', '公告', '公告'),
+  dismiss: words('Dismiss announcement', '關閉公告', '关闭公告'),
+  loading: words('Loading tools…', '正在載入工具…', '正在加载工具…'),
+  loadFailed: words('The tool list could not be loaded.', '無法載入工具清單。', '无法加载工具列表。'),
+  invalidConfig: words('The tool configuration is invalid. Check tools.json and retry.', '工具設定格式有誤。請檢查 tools.json 後重試。', '工具配置格式有误。请检查 tools.json 后重试。'),
+  retry: words('Retry', '重試', '重试'),
   all: words('All tools', '所有工具', '所有工具'),
   noResults: words('No tools match these filters.', '沒有符合篩選條件的工具。', '没有符合筛选条件的工具。'),
   toolSingular: words('tool', '項工具', '项工具'),
   toolPlural: words('tools', '項工具', '项工具'),
   open: words('Open tool', '開啟工具', '打开工具'),
+  newTab: words('opens in a new tab', '在新分頁開啟', '在新标签页打开'),
   railLabel: words('Sample data and activity', '範例資料與使用紀錄', '示例数据与使用记录'),
   sampleKicker: words('DATA SNAPSHOT', '數據快照', '数据快照'),
   sampleTitle: words('Pitch movement', '投球位移', '投球位移'),
@@ -51,12 +58,13 @@ export const copy = {
   recent: words('Recently opened', '最近開啟', '最近打开'),
   recentEmpty: words('Tools you open will appear here.', '已開啟的工具會出現在這裡。', '已打开的工具会出现在这里。'),
   notesBody: words(
-    'Seamline Field Lab is a fictional baseball science company. Every measurement is synthetic. Language, favorites, and your recently opened tools are stored only in this browser.',
-    'Seamline Field Lab 是虛構的棒球科學公司。所有量測值均為合成資料。語言、收藏與最近開啟的工具只儲存在此瀏覽器。',
-    'Seamline Field Lab 是虚构的棒球科学公司。所有测量值均为合成数据。语言、收藏和最近打开的工具仅保存在此浏览器。'
+    'Seamline Field Lab is a fictional baseball science company. The example tools use synthetic data. Language, favorites, and your recently opened tools are stored only in this browser.',
+    'Seamline Field Lab 是虛構的棒球科學公司。範例工具使用合成資料。語言、收藏與最近開啟的工具只儲存在此瀏覽器。',
+    'Seamline Field Lab 是虚构的棒球科学公司。示例工具使用合成数据。语言、收藏和最近打开的工具仅保存在此浏览器。'
   ),
   footerNote: words('Baseball science demo', '棒球科學示範', '棒球科学演示'),
-  close: words('Close', '關閉', '关闭'),
+  backToPortal: words('Back to toolkit', '返回工具箱', '返回工具箱'),
+  missingTool: words('This analysis tool could not be found.', '找不到此分析工具。', '找不到此分析工具。'),
   dataset: words('Sample group', '範例組別', '示例组别'),
   tableLabel: words('Synthetic measurements', '合成量測值', '合成测量值'),
   trial: words('Sample', '樣本', '样本'),
@@ -172,22 +180,6 @@ export const tools = [
     ]
   }
 ];
-
-const toolIds = new Set(tools.map(({ id }) => id));
-
-export function validToolIds(value) {
-  return Array.isArray(value) ? [...new Set(value.filter(id => toolIds.has(id)))] : [];
-}
-
-export function filterTools({ term, category, favoritesOnly, favorites, locale }) {
-  const query = term.trim().toLocaleLowerCase(locale);
-  return tools.filter(tool => {
-    const fields = [tool.name[locale], tool.description[locale], categories[tool.category][locale]];
-    return (category === 'all' || category === tool.category)
-      && (!favoritesOnly || favorites.includes(tool.id))
-      && fields.some(field => field.toLocaleLowerCase(locale).includes(query));
-  });
-}
 
 export function meanMeasurements(rows) {
   return rows[0].map((_, column) => rows.reduce((sum, row) => sum + row[column], 0) / rows.length);
