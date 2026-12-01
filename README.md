@@ -4,6 +4,18 @@ Seamline Field Lab is a tool portal for a fictional baseball science company. It
 
 The homepage loads `tools.json`, validates it, and builds its category filters and tool cards from the configuration. The portal supports English, Traditional Chinese, and Simplified Chinese, along with search, favorites, and recently opened tools.
 
+## Preview
+
+The portal groups its six sample tools into pitching, batted ball, and baserunning. Visitors can search the catalog, filter by category, and save favorites. The scatterplot previews synthetic horizontal and vertical pitch movement for three pitch types.
+
+![Seamline Field Lab homepage with the baseball hero, six tool cards, category filters, and a pitch movement scatterplot](assets/portal-preview.jpg)
+
+### Pitch movement explorer
+
+Each tool opens on a separate page. In this example, choosing **Slider** updates the sample table and the mean horizontal and vertical break.
+
+![Pitch movement explorer with Slider selected, six measurements, and the mean break for each axis](assets/analysis-preview.jpg)
+
 ## Configure the portal
 
 Add or edit an entry in the `tools` array in `tools.json`, then reload the homepage. The ID must be unique, and `category` must match an ID in the `categories` array. The following example adds another link to a bundled sample.
