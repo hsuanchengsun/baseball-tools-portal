@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore baseball science through synthetic pitch, contact, and running data. A fictional demo by Seamline Field Lab.">
+  <title>Seamline Field Lab — Baseball Science</title>
+  <link rel="icon" href="./assets/baseball.webp" type="image/webp">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#toolkit" data-copy="skip">Skip to toolkit</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#top" aria-label="Seamline Field Lab">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-text"><strong>Seamline</strong><span>FIELD LAB</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main" data-label="navigation">
+        <a href="#toolkit" data-copy="toolkit">Toolkit</a>
+        <a href="#field-notes" data-copy="fieldNotes">Field notes</a>
+      </nav>
+      <label class="language">
+        <span class="visually-hidden" data-copy="language">Language</span>
+        <select id="language">
+          <option value="en">English</option>
+          <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+          <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main class="shell" id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-photo" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow hero-kicker" data-copy="heroKicker">THE BASEBALL SCIENCE WORKSPACE</p>
+        <h1 id="hero-title"><span data-copy="heroFirst">The game,</span> <em data-copy="heroSecond">measured.</em></h1>
+        <p class="hero-summary" data-copy="heroSummary">Explore the science behind every pitch, swing, and step with an interactive toolkit and synthetic baseball data.</p>
+        <a class="button button-bright" href="#toolkit" data-copy="explore">Explore the toolkit</a>
+      </div>
+      <p class="hero-caption" data-copy="heroCaption">FICTIONAL DEMO · SYNTHETIC DATA</p>
+    </section>
+
+    <div class="workspace">
+      <section id="toolkit" aria-labelledby="toolkit-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" data-copy="toolkit">Toolkit</p>
+            <h2 id="toolkit-title" data-copy="toolkitTitle">The analysis bench</h2>
+          </div>
+          <p class="tool-count" id="tool-count" role="status"></p>
+        </div>
+        <div class="filter-bar">
+          <label class="search">
+            <span class="search-mark" aria-hidden="true"></span>
+            <span class="visually-hidden" data-copy="searchLabel">Search tools</span>
+            <input id="search" type="search" placeholder="Find a tool…" maxlength="120" autocomplete="off">
+          </label>
+          <button class="filter favorite-filter" id="favorites-filter" type="button" aria-pressed="false">
+            <span class="favorite-glyph" aria-hidden="true">☆</span>
+            <span data-copy="favorites">Favorites</span>
+          </button>
+        </div>
+        <div class="categories" id="categories" role="group" aria-label="Tool categories" data-label="categoryLabel"></div>
+        <div class="tool-grid" id="tool-grid"></div>
+        <p class="empty-state" id="no-results" hidden data-copy="noResults">No tools match these filters.</p>
+        <noscript><p class="empty-state">Enable JavaScript to explore the toolkit.</p></noscript>
+      </section>
+
+      <aside class="rail" aria-label="Sample data and activity" data-label="railLabel">
+        <section class="sample-card" aria-labelledby="sample-title">
+          <p class="eyebrow" data-copy="sampleKicker">DATA SNAPSHOT</p>
+          <h2 id="sample-title" data-copy="sampleTitle">Pitch movement</h2>
+          <p class="sample-summary" data-copy="sampleSummary">A sample bullpen session, viewed from the catcher’s perspective.</p>
+          <div class="chart-box">
+            <canvas id="movement-chart" role="img" aria-label="Scatterplot of synthetic pitch movement" data-label="chartLabel">Synthetic pitch movement plot</canvas>
+          </div>
+          <ul class="legend" id="movement-legend"></ul>
+          <button id="snapshot-button" class="button button-outline" type="button" data-copy="openMovement">Open movement explorer</button>
+        </section>
+
+        <section class="recent-card" aria-labelledby="recent-title">
+          <h2 id="recent-title" data-copy="recent">Recently opened</h2>
+          <p id="recent-empty" data-copy="recentEmpty">Tools you open will appear here.</p>
+          <ul id="recent-list" class="recent-list"></ul>
+        </section>
+      </aside>
+    </div>
+
+    <section class="field-notes" id="field-notes" aria-labelledby="notes-title">
+      <h2 id="notes-title" data-copy="fieldNotes">Field notes</h2>
+      <p data-copy="notesBody">Seamline Field Lab is a fictional baseball science company. Every measurement is synthetic. Language, favorites, and your recently opened tools are stored only in this browser.</p>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <span>Seamline Field Lab</span>
+    <span data-copy="footerNote">Baseball science demo</span>
+  </footer>
+
+  <dialog id="tool-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+    <div class="dialog-header">
+      <div>
+        <p class="eyebrow" id="dialog-category"></p>
+        <h2 id="dialog-title"></h2>
+      </div>
+      <button id="close-dialog" class="icon-button" type="button" aria-label="Close" data-label="close" autofocus>×</button>
+    </div>
+    <p id="dialog-description"></p>
+    <label class="sample-select">
+      <span data-copy="dataset">Sample group</span>
+      <select id="dataset"></select>
+    </label>
+    <div id="dialog-summary" class="dialog-summary" aria-live="polite"></div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Synthetic measurements" data-label="tableLabel">
+      <table>
+        <caption class="visually-hidden" data-copy="tableLabel">Synthetic measurements</caption>
+        <thead id="measurement-head"></thead>
+        <tbody id="measurement-body"></tbody>
+      </table>
+    </div>
+  </dialog>
+</body>
+</html>

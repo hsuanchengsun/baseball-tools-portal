@@ -1,0 +1,15 @@
+# Keep the upload surface limited to the public demo files.
+/*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+!/styles.css
+!/app.mjs
+!/lab-data.mjs
+!/assets/
+/assets/*
+!/assets/baseball.webp
+!/tests/
+/tests/*
+!/tests/public-demo.test.mjs
